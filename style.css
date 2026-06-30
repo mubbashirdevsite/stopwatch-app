@@ -1,0 +1,383 @@
+/* ==========================================
+   CSS Variables
+========================================== */
+
+:root{
+    --primary:#6366f1;
+    --primary-hover:#4f46e5;
+
+    --success:#22c55e;
+    --warning:#f59e0b;
+    --danger:#ef4444;
+
+    --bg1:#0f172a;
+    --bg2:#312e81;
+    --bg3:#1d4ed8;
+
+    --white:#ffffff;
+    --text:#e2e8f0;
+    --muted:#cbd5e1;
+
+    --glass:rgba(255,255,255,.12);
+    --border:rgba(255,255,255,.18);
+
+    --radius:20px;
+    --shadow:0 20px 45px rgba(0,0,0,.35);
+
+    --transition:.3s ease;
+}
+
+/* ==========================================
+   Reset
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+    background:linear-gradient(
+        -45deg,
+        var(--bg1),
+        var(--bg2),
+        var(--bg3),
+        #1e40af
+    );
+
+    background-size:400% 400%;
+
+    animation:gradientAnimation 12s ease infinite;
+}
+
+/* ==========================================
+   Animated Background
+========================================== */
+
+@keyframes gradientAnimation{
+
+    0%{
+
+        background-position:0% 50%;
+    }
+
+    50%{
+
+        background-position:100% 50%;
+    }
+
+    100%{
+
+        background-position:0% 50%;
+    }
+
+}
+
+/* ==========================================
+   Container
+========================================== */
+
+.container{
+
+    width:100%;
+
+    max-width:720px;
+
+}
+
+/* ==========================================
+   Card
+========================================== */
+
+.stopwatch-card{
+
+    background:var(--glass);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    padding:35px;
+
+    box-shadow:var(--shadow);
+
+    animation:fadeIn .8s ease;
+}
+
+/* ==========================================
+   Header
+========================================== */
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:30px;
+}
+
+.header h1{
+
+    color:var(--white);
+
+    margin-bottom:10px;
+}
+
+.header p{
+
+    color:var(--muted);
+
+    line-height:1.6;
+}
+
+/* ==========================================
+   Timer Display
+========================================== */
+
+.display-section{
+
+    text-align:center;
+
+    margin-bottom:30px;
+}
+
+#timerDisplay{
+
+    font-size:3.6rem;
+
+    font-weight:bold;
+
+    color:var(--white);
+
+    letter-spacing:4px;
+
+    text-shadow:0 5px 20px rgba(0,0,0,.35);
+}
+
+/* ==========================================
+   Buttons
+========================================== */
+
+.button-group{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:12px;
+
+    margin-bottom:30px;
+}
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    color:var(--white);
+
+    background:var(--primary);
+
+    transition:var(--transition);
+}
+
+button:hover:not(:disabled){
+
+    background:var(--primary-hover);
+
+    transform:translateY(-3px);
+}
+
+button:disabled{
+
+    opacity:.5;
+
+    cursor:not-allowed;
+}
+
+#resetBtn{
+
+    background:var(--danger);
+}
+
+#resetBtn:hover:not(:disabled){
+
+    background:#dc2626;
+}
+
+/* ==========================================
+   Lap Section
+========================================== */
+
+.lap-section h3{
+
+    color:var(--white);
+
+    margin-bottom:15px;
+}
+
+#lapList{
+
+    list-style:none;
+
+    max-height:280px;
+
+    overflow-y:auto;
+
+    border-radius:12px;
+}
+
+/* ==========================================
+   Lap Items
+========================================== */
+
+#lapList li{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:14px 18px;
+
+    color:var(--white);
+
+    transition:var(--transition);
+}
+
+#lapList li:nth-child(odd){
+
+    background:rgba(255,255,255,.08);
+}
+
+#lapList li:nth-child(even){
+
+    background:rgba(255,255,255,.14);
+}
+
+#lapList li:hover{
+
+    background:rgba(255,255,255,.2);
+}
+
+/* ==========================================
+   Fastest & Slowest
+========================================== */
+
+.fastest{
+
+    border-left:5px solid var(--success);
+}
+
+.slowest{
+
+    border-left:5px solid var(--danger);
+}
+
+/* ==========================================
+   Scrollbar
+========================================== */
+
+#lapList::-webkit-scrollbar{
+
+    width:8px;
+}
+
+#lapList::-webkit-scrollbar-thumb{
+
+    background:rgba(255,255,255,.35);
+
+    border-radius:10px;
+}
+
+/* ==========================================
+   Fade In
+========================================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:768px){
+
+    .button-group{
+
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    #timerDisplay{
+
+        font-size:2.8rem;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .stopwatch-card{
+
+        padding:25px;
+    }
+
+    .button-group{
+
+        grid-template-columns:1fr;
+    }
+
+    #timerDisplay{
+
+        font-size:2rem;
+
+        letter-spacing:2px;
+    }
+
+    .header h1{
+
+        font-size:1.8rem;
+    }
+
+}

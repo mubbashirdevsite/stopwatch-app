@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="stopwatch-card">
+
+            <!-- Header -->
+            <header class="header">
+
+                <h1>⏱️ Stopwatch</h1>
+
+                <p>
+                    Track your time accurately and record lap times with ease.
+                </p>
+
+            </header>
+
+            <!-- Timer Display -->
+            <section class="display-section">
+
+                <h2 id="timerDisplay">
+
+                    00:00:00:000
+
+                </h2>
+
+            </section>
+
+            <!-- Buttons -->
+            <section class="button-group">
+
+                <button id="startBtn">
+
+                    ▶ Start
+
+                </button>
+
+                <button
+                    id="pauseBtn"
+                    disabled>
+
+                    ⏸ Pause
+
+                </button>
+
+                <button
+                    id="resumeBtn"
+                    disabled>
+
+                    ▶ Resume
+
+                </button>
+
+                <button
+                    id="lapBtn"
+                    disabled>
+
+                    🏁 Lap
+
+                </button>
+
+                <button id="resetBtn">
+
+                    🔄 Reset
+
+                </button>
+
+            </section>
+
+            <!-- Lap Section -->
+            <section class="lap-section">
+
+                <h3>Lap History</h3>
+
+                <ul id="lapList">
+
+                    <!-- Lap items will appear here -->
+
+                </ul>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
